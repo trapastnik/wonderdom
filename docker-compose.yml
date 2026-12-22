@@ -1,0 +1,12 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: wonderdom-web
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    # Только для центрального прокси на хосте (он ходит на 172.17.0.1:8107).
+    # Наружу порт не открываем: Docker обходит UFW.
+    ports:
+      - "172.17.0.1:8107:80"
+    restart: always
