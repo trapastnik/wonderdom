@@ -1497,7 +1497,10 @@ function updateFeeds(){
   const f=FEEDS[(feedTick/8|0)%FEEDS.length],c=CAMS[f.cam];
   feedCam.position.set(c.p[0],c.p[1],c.p[2]);feedCam.lookAt(c.l[0],c.l[1],c.l[2]);
   hemi.intensity=.8;scene.fog.density=.035;dust.visible=false;renderer.shadowMap.autoUpdate=false;
+  // свой монитор на время съёмки прячем: иначе он читал бы текстуру, в которую идёт рисование (ошибка WebGL)
+  f.mesh.visible=false;
   renderer.setRenderTarget(f.rt);renderer.render(scene,feedCam);renderer.setRenderTarget(null);
+  f.mesh.visible=true;
   renderer.shadowMap.autoUpdate=true;
 }
 const view={cam:false,idx:0,tablet:false};
